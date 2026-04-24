@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modern Calculator</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .calculator {
+    width: 340px;
+    padding: 24px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .display {
+    width: 100%;
+    height: 90px;
+    border: none;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    padding: 20px;
+    font-size: 36px;
+    text-align: right;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.25);
+    outline: none;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  button {
+    height: 64px;
+    border: none;
+    border-radius: 18px;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.18);
+    transition: 0.2s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .operator {
+    background: #ff9f43;
+  }
+
+  .operator:hover {
+    background: #ffb86b;
+  }
+
+  .clear {
+    background: #ff5c5c;
+  }
+
+  .equal {
+    background: #2ecc71;
+    grid-column: span 2;
+  }
+
+  .zero {
+    grid-column: span 2;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <input type="text" class="display" id="display" disabled />
+
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button onclick="deleteLast()">⌫</button>
+    <button onclick="appendValue('/')">÷</button>
+    <button class="operator" onclick="appendValue('*')">×</button>
+
+    <button onclick="appendValue('7')">7</button>
+    <button onclick="appendValue('8')">8</button>
+    <button onclick="appendValue('9')">9</button>
+    <button class="operator" onclick="appendValue('-')">−</button>
+
+    <button onclick="appendValue('4')">4</button>
+    <button onclick="appendValue('5')">5</button>
+    <button onclick="appendValue('6')">6</button>
+    <button class="operator" onclick="appendValue('+')">+</button>
+
+    <button onclick="appendValue('1')">1</button>
+    <button onclick="appendValue('2')">2</button>
+    <button onclick="appendValue('3')">3</button>
+    <button onclick="appendValue('.')">.</button>
+
+    <button class="zero" onclick="appendValue('0')">0</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById("display");
+
+  function appendValue(value) {
+    display.value += value;
+  }
+
+  function clearDisplay() {
+    display.value = "";
+  }
+
+  function deleteLast() {
+    display.value = display.value.slice(0, -1);
+  }
+
+  function calculate() {
+    try {
+      if (display.value.trim() === "") return;
+      display.value = Function('"use strict"; return (' + display.value + ')')();
+    } catch {
+      display.value = "Error";
+    }
+  }
+</script>
+
+</body>
+</html>
